@@ -1,10 +1,11 @@
 ﻿[server]
 headless=true
 port=8501
+maxUploadSize=50
 
 [theme]
-primaryColor="#2563EB"
-backgroundColor="#FFFFFF"
-secondaryBackgroundColor="#F3F6FA"
+primaryColor="#4F46E5"
+backgroundColor="#F8FAFC"
+secondaryBackgroundColor="#EEF2FF"
 textColor="#172033"
 font="sans serif"
