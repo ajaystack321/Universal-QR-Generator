@@ -1,0 +1,10 @@
+﻿[server]
+headless=true
+port=8501
+
+[theme]
+primaryColor="#2563EB"
+backgroundColor="#FFFFFF"
+secondaryBackgroundColor="#F3F6FA"
+textColor="#172033"
+font="sans serif"
