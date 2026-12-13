@@ -1,4 +1,4 @@
-﻿import streamlit as st
+import streamlit as st
 import sqlite3, io, os, re, json, hashlib, secrets, zipfile
 from datetime import datetime
 from pathlib import Path
@@ -278,6 +278,61 @@ def pdf_bytes(image, title):
     c.drawCentredString(w/2,h-440,"Generated with QR Studio Pro")
     c.save()
     return b.getvalue()
+
+
+# ---------- MODULE NAVIGATION INTEGRATION ----------
+
+from modules.registry import MODULES
+from modules.dashboard import render_dashboard
+from modules.logo_maker import render_logo_maker
+from modules.image_studio import render_image_studio
+from modules.pdf_studio import render_pdf_studio
+from modules.barcode_generator import render_barcode_generator
+from modules.business_card import render_business_card
+from modules.bulk_tools import render_bulk_tools
+from modules.analytics import render_analytics
+
+available_modules = [
+    item for item in MODULES
+    if item["id"] != "admin"
+]
+
+default_index = next(
+    i for i, item in enumerate(available_modules)
+    if item["id"] == "qr_studio"
+)
+
+selected_module = st.sidebar.selectbox(
+    "CREATIVE STUDIO MODULES",
+    available_modules,
+    index=default_index,
+    format_func=lambda item: f"{item['icon']} {item['name']}",
+    key="creative_studio_module"
+)
+
+module_id = selected_module["id"]
+
+if module_id == "dashboard":
+    render_dashboard(st.session_state.user, db_path=DB)
+elif module_id == "logo_maker":
+    render_logo_maker()
+elif module_id == "image_studio":
+    render_image_studio()
+elif module_id == "pdf_studio":
+    render_pdf_studio()
+elif module_id == "barcode_generator":
+    render_barcode_generator()
+elif module_id == "business_card":
+    render_business_card()
+elif module_id == "bulk_tools":
+    render_bulk_tools()
+elif module_id == "analytics":
+    render_analytics(db_path=DB)
+
+if module_id != "qr_studio":
+    st.stop()
+
+# ---------- END MODULE NAVIGATION INTEGRATION ----------
 
 # ---------- SIDEBAR ----------
 
